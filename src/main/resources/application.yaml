@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: incident_reporting_system
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/incident_reporting_db
+    username: postgres
+    password: kassa
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 16MB
+
+server:
+  port: 8080
+
+ucsirs:
+  upload-dir: ./uploads
