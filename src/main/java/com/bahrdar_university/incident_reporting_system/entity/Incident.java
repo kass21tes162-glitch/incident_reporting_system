@@ -14,9 +14,8 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "incidents")
 public class Incident {
-
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)// objects
     @Column(name = "incident_id")
     private Long id;
 
@@ -45,7 +44,6 @@ public class Incident {
     @Column(nullable = false, length = 20)
     private IncidentStatus status = IncidentStatus.SUBMITTED;
 
-    /** Officer currently responsible (denormalised from incident_assignments for fast scoping). */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assigned_officer_id")
     private User assignedOfficer;
@@ -59,7 +57,6 @@ public class Incident {
     @Column(name = "closed_at")
     private LocalDateTime closedAt;
 
-    /** Optimistic locking: two people cannot silently overwrite each other's change. */
     @Version
     @Column(nullable = false)
     private long version;
@@ -70,7 +67,6 @@ public class Incident {
         createdAt = now;
         updatedAt = now;
     }
-
     @PreUpdate
     void onUpdate() {
         updatedAt = LocalDateTime.now();

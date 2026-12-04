@@ -6,20 +6,16 @@ import com.bahrdar_university.incident_reporting_system.dto.UserDtos.UserDto;
 import com.bahrdar_university.incident_reporting_system.security.UserPrincipal;
 import com.bahrdar_university.incident_reporting_system.service.interfaces.IUserService;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
+@AllArgsConstructor
 @RestController
 @RequestMapping("/api/profile")
 public class ProfileController {
 
     private final IUserService userService;
-
-    public ProfileController(IUserService userService) {
-        this.userService = userService;
-    }
-
     @GetMapping
     public UserDto get(@AuthenticationPrincipal UserPrincipal principal) {
         return userService.me(principal);

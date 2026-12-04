@@ -1,7 +1,9 @@
 package com.bahrdar_university.incident_reporting_system.exception;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import org.springframework.http.HttpStatus;
-
+@Getter
 public class ApiException extends RuntimeException {
 
     private final HttpStatus status;
@@ -9,10 +11,6 @@ public class ApiException extends RuntimeException {
     private ApiException(HttpStatus status, String message) {
         super(message);
         this.status = status;
-    }
-
-    public HttpStatus getStatus() {
-        return status;
     }
 
     public static ApiException badRequest(String message) {

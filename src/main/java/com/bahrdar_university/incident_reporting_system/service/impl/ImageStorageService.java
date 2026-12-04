@@ -2,6 +2,8 @@ package com.bahrdar_university.incident_reporting_system.service.impl;
 
 import com.bahrdar_university.incident_reporting_system.exception.ApiException;
 import com.bahrdar_university.incident_reporting_system.service.interfaces.IImageStorageService;
+import com.bahrdar_university.incident_reporting_system.service.model.StoredImage;
+import com.bahrdar_university.incident_reporting_system.service.model.ValidatedImage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
@@ -27,12 +29,6 @@ public class ImageStorageService implements IImageStorageService {
     public static final int MAX_IMAGES = 3;
     public static final long MAX_BYTES = 5L * 1024 * 1024;
     private static final long MAX_PIXELS = 36_000_000L;
-
-    public record ValidatedImage(byte[] bytes, String contentType, String extension, String originalName) {
-    }
-
-    public record StoredImage(String storedFileName, String originalName, String contentType, long size) {
-    }
 
     private final Path root;
 

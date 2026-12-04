@@ -12,9 +12,9 @@ public final class UserDtos {
     private UserDtos() {
     }
 
-    public static final String PASSWORD_RULE = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,72}$";
+    public static final String PASSWORD_RULE = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{5,72}$";
     public static final String PASSWORD_MESSAGE =
-            "Password must be 8-72 characters and include an uppercase letter, a lowercase letter and a digit";
+            "Password must be 5-72 characters and include an uppercase letter, a lowercase letter and a digit";
 
     public record UserDto(Long id, String fullName, String email, Role role, String roleLabel,
                           AccountStatus accountStatus, String phone, LocalDateTime createdAt) {

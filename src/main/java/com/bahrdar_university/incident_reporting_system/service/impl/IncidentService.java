@@ -9,7 +9,9 @@ import com.bahrdar_university.incident_reporting_system.util.CsvUtil;
 import com.bahrdar_university.incident_reporting_system.security.CurrentUser;
 import com.bahrdar_university.incident_reporting_system.security.UserPrincipal;
 import com.bahrdar_university.incident_reporting_system.service.interfaces.IIncidentService;
-import org.springframework.core.io.Resource;
+import com.bahrdar_university.incident_reporting_system.service.model.ImageContent;
+import com.bahrdar_university.incident_reporting_system.service.model.StoredImage;
+import com.bahrdar_university.incident_reporting_system.service.model.ValidatedImage;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -34,9 +36,6 @@ public class IncidentService implements IIncidentService {
 
     private static final DateTimeFormatter CSV_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private static final int EXPORT_LIMIT = 5000;
-
-    public record ImageContent(Resource resource, String contentType, String fileName) {
-    }
 
     private final IncidentRepository incidents;
     private final CategoryRepository categories;
@@ -87,7 +86,7 @@ public class IncidentService implements IIncidentService {
             throw ApiException.badRequest("The incident date and time cannot be in the future.");
         }
         // Validate all files first so nothing is written when any file is invalid.
-        List<ImageStorageService.ValidatedImage> validated = storage.validate(files);
+        List<ValidatedImage> validated = storage.validate(files);
 
         Incident incident = new Incident();
         incident.setReporter(reporter);
@@ -99,8 +98,8 @@ public class IncidentService implements IIncidentService {
         incident.setStatus(IncidentStatus.SUBMITTED);
         incidents.save(incident);
 
-        for (ImageStorageService.ValidatedImage v : validated) {
-            ImageStorageService.StoredImage stored = storage.store(v);
+        for (ValidatedImage v : validated) {
+            StoredImage stored = storage.store(v);
             deleteFileIfTransactionFails(stored.storedFileName());
             images.save(new IncidentImage(incident, stored.storedFileName(), stored.originalName(),
                     stored.contentType(), stored.size()));

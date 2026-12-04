@@ -5,16 +5,14 @@ import com.bahrdar_university.incident_reporting_system.entity.Priority;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.NoArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-
+@NoArgsConstructor
 public final class IncidentDtos {
-
-    private IncidentDtos() {
-    }
     public record CreateRequest(
             @NotNull(message = "Category is required") Long categoryId,
             @NotBlank(message = "Location is required") @Size(min = 3, max = 200, message = "Location must be 3-200 characters") String location,

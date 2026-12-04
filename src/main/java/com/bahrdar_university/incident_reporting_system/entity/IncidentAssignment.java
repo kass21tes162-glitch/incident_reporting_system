@@ -1,19 +1,19 @@
 package com.bahrdar_university.incident_reporting_system.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-
+@AllArgsConstructor
 @NoArgsConstructor
 @Setter
 @Getter
 @Entity
 @Table(name = "incident_assignments")
 public class IncidentAssignment {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "assignment_id")
@@ -36,17 +36,16 @@ public class IncidentAssignment {
 
     @Column(name = "assigned_at", nullable = false, updatable = false)
     private LocalDateTime assignedAt;
-
-    /** Constructor used by IncidentService when recording an assignment. */
-    public IncidentAssignment(Incident incident, User officer, User assignedBy, String note) {
-        this.incident   = incident;
-        this.officer    = officer;
-        this.assignedBy = assignedBy;
-        this.note       = note;
-    }
-
     @PrePersist
     void onCreate() {
         assignedAt = LocalDateTime.now();
+    }
+
+    /** Convenience constructor — id and assignedAt are auto-set by JPA. */
+    public IncidentAssignment(Incident incident, User officer, User assignedBy, String note) {
+        this.incident = incident;
+        this.officer = officer;
+        this.assignedBy = assignedBy;
+        this.note = note;
     }
 }

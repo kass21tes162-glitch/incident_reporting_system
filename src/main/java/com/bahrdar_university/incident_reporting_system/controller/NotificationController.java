@@ -5,20 +5,16 @@ import com.bahrdar_university.incident_reporting_system.dto.NotificationDtos.Unr
 import com.bahrdar_university.incident_reporting_system.dto.PageResponse;
 import com.bahrdar_university.incident_reporting_system.security.UserPrincipal;
 import com.bahrdar_university.incident_reporting_system.service.interfaces.INotificationService;
+import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
+@AllArgsConstructor
 @RestController
 @RequestMapping("/api/notifications")
 public class NotificationController {
 
     private final INotificationService service;
-
-    public NotificationController(INotificationService service) {
-        this.service = service;
-    }
-
     @GetMapping
     public PageResponse<NotificationDto> list(@AuthenticationPrincipal UserPrincipal principal,
                                               @RequestParam(defaultValue = "false") boolean unreadOnly,

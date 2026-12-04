@@ -2,10 +2,6 @@ package com.bahrdar_university.incident_reporting_system.util;
 
 import java.util.List;
 
-/**
- * Minimal RFC-4180 CSV helper.
- * Each cell is quoted and internal double-quotes are escaped by doubling them.
- */
 public final class CsvUtil {
 
     private CsvUtil() {

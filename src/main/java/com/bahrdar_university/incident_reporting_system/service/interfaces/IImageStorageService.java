@@ -1,7 +1,7 @@
 package com.bahrdar_university.incident_reporting_system.service.interfaces;
 
-import com.bahrdar_university.incident_reporting_system.service.impl.ImageStorageService.StoredImage;
-import com.bahrdar_university.incident_reporting_system.service.impl.ImageStorageService.ValidatedImage;
+import com.bahrdar_university.incident_reporting_system.service.model.StoredImage;
+import com.bahrdar_university.incident_reporting_system.service.model.ValidatedImage;
 import org.springframework.core.io.Resource;
 import org.springframework.web.multipart.MultipartFile;
 

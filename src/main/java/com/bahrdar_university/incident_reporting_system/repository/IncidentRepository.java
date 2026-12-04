@@ -2,10 +2,6 @@ package com.bahrdar_university.incident_reporting_system.repository;
 
 import com.bahrdar_university.incident_reporting_system.entity.Incident;
 import com.bahrdar_university.incident_reporting_system.entity.IncidentStatus;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;

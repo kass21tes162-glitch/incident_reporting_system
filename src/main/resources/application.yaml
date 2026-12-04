@@ -12,6 +12,7 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+    open-in-view: false
     properties:
       hibernate:
         format_sql: true
@@ -27,3 +28,16 @@ server:
 
 ucsirs:
   upload-dir: ./uploads
+  bootstrap:
+    admin:
+      email: ${UCSIRS_ADMIN_EMAIL:admin@bahrdar.edu.et}
+      full-name: ${UCSIRS_ADMIN_NAME:System Administrator}
+      password: ${UCSIRS_ADMIN_PASSWORD:Admin@12345}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    com.bahrdar_university.incident_reporting_system: DEBUG
+    org.hibernate.SQL: DEBUG

@@ -4,6 +4,10 @@ import com.bahrdar_university.incident_reporting_system.dto.NotificationDtos.Not
 import com.bahrdar_university.incident_reporting_system.dto.NotificationDtos.UnreadCount;
 import com.bahrdar_university.incident_reporting_system.dto.PageResponse;
 import com.bahrdar_university.incident_reporting_system.entity.*;
+import com.bahrdar_university.incident_reporting_system.entity.AccountStatus;
+import com.bahrdar_university.incident_reporting_system.entity.Role;
+import com.bahrdar_university.incident_reporting_system.entity.Incident;
+import com.bahrdar_university.incident_reporting_system.entity.Notification;
 import com.bahrdar_university.incident_reporting_system.exception.ApiException;
 import com.bahrdar_university.incident_reporting_system.repository.NotificationRepository;
 import com.bahrdar_university.incident_reporting_system.repository.UserRepository;

@@ -4,7 +4,7 @@ import com.bahrdar_university.incident_reporting_system.dto.IncidentDtos.*;
 import com.bahrdar_university.incident_reporting_system.dto.PageResponse;
 import com.bahrdar_university.incident_reporting_system.entity.Priority;
 import com.bahrdar_university.incident_reporting_system.security.UserPrincipal;
-import com.bahrdar_university.incident_reporting_system.service.impl.IncidentService.ImageContent;
+import com.bahrdar_university.incident_reporting_system.service.model.ImageContent;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;

@@ -4,8 +4,9 @@ import com.bahrdar_university.incident_reporting_system.dto.IncidentDtos.*;
 import com.bahrdar_university.incident_reporting_system.dto.PageResponse;
 import com.bahrdar_university.incident_reporting_system.security.UserPrincipal;
 import com.bahrdar_university.incident_reporting_system.service.interfaces.IIncidentService;
-import com.bahrdar_university.incident_reporting_system.service.impl.IncidentService.ImageContent;
+import com.bahrdar_university.incident_reporting_system.service.model.ImageContent;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
 import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -15,16 +16,11 @@ import org.springframework.web.multipart.MultipartFile;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
-
+@AllArgsConstructor
 @RestController
 public class IncidentController {
 
     private final IIncidentService service;
-
-    public IncidentController(IIncidentService service) {
-        this.service = service;
-    }
-
     @PostMapping(value = "/api/incidents", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('STUDENT')")
     public ResponseEntity<Detail> create(@AuthenticationPrincipal UserPrincipal principal,

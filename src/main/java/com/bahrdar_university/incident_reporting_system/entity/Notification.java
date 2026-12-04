@@ -1,12 +1,13 @@
 package com.bahrdar_university.incident_reporting_system.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-
+@AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
@@ -36,11 +37,11 @@ public class Notification {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    /** Constructor used by NotificationService. */
+    /** Convenience constructor used by NotificationService — id, readFlag and createdAt are set automatically. */
     public Notification(User user, Incident incident, String message) {
-        this.user     = user;
+        this.user = user;
         this.incident = incident;
-        this.message  = message;
+        this.message = message;
         this.readFlag = false;
     }
 
