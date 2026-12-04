@@ -12,6 +12,7 @@ import com.bahrdar_university.incident_reporting_system.service.interfaces.IInci
 import com.bahrdar_university.incident_reporting_system.service.model.ImageContent;
 import com.bahrdar_university.incident_reporting_system.service.model.StoredImage;
 import com.bahrdar_university.incident_reporting_system.service.model.ValidatedImage;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -30,7 +31,7 @@ import java.util.List;
 /**
  * Incident lifecycle: create, review, assign, progress, resolve, close.
  * Every method re-checks the caller's role and data scope on the server.
- */
+ */@AllArgsConstructor
 @Service
 public class IncidentService implements IIncidentService {
 
@@ -47,30 +48,6 @@ public class IncidentService implements IIncidentService {
     private final ImageStorageService storage;
     private final IncidentMapper mapper;
     private final CurrentUser currentUser;
-
-    public IncidentService(
-            IncidentRepository incidents,
-            CategoryRepository categories,
-            UserRepository users,
-            IncidentImageRepository images,
-            IncidentAssignmentRepository assignments,
-            IncidentUpdateRepository updates,
-            NotificationService notifications,
-            ImageStorageService storage,
-            IncidentMapper mapper,
-            CurrentUser currentUser) {
-        this.incidents = incidents;
-        this.categories = categories;
-        this.users = users;
-        this.images = images;
-        this.assignments = assignments;
-        this.updates = updates;
-        this.notifications = notifications;
-        this.storage = storage;
-        this.mapper = mapper;
-        this.currentUser = currentUser;
-    }
-
     // ------------------------------------------------------------------ create
 
     @Transactional

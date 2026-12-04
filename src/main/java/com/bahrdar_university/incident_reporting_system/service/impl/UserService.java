@@ -13,6 +13,7 @@ import com.bahrdar_university.incident_reporting_system.repository.UserSpecs;
 import com.bahrdar_university.incident_reporting_system.security.CurrentUser;
 import com.bahrdar_university.incident_reporting_system.security.UserPrincipal;
 import com.bahrdar_university.incident_reporting_system.service.interfaces.IUserService;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,7 +24,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-
+@AllArgsConstructor
 @Service
 public class UserService implements IUserService {
 
@@ -34,13 +35,6 @@ public class UserService implements IUserService {
     private final PasswordEncoder encoder;
     private final CurrentUser currentUser;
 
-    public UserService(UserRepository users, IncidentRepository incidents,
-                       PasswordEncoder encoder, CurrentUser currentUser) {
-        this.users = users;
-        this.incidents = incidents;
-        this.encoder = encoder;
-        this.currentUser = currentUser;
-    }
 
     // ---------- public self-registration (students only) ----------
 

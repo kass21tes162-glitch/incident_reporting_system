@@ -15,6 +15,7 @@ import com.bahrdar_university.incident_reporting_system.service.interfaces.IDash
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.*;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
@@ -27,7 +28,7 @@ import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
 import java.util.*;
-
+@AllArgsConstructor
 /** Real statistics straight from the database, always limited to what the caller may see. */
 @Service
 public class DashboardService implements IDashboardService {
@@ -40,16 +41,6 @@ public class DashboardService implements IDashboardService {
     private final NotificationRepository notifications;
     private final IncidentMapper mapper;
     private final CurrentUser currentUser;
-
-    public DashboardService(IncidentRepository incidents, UserRepository users,
-                            NotificationRepository notifications, IncidentMapper mapper,
-                            CurrentUser currentUser) {
-        this.incidents = incidents;
-        this.users = users;
-        this.notifications = notifications;
-        this.mapper = mapper;
-        this.currentUser = currentUser;
-    }
 
     @Transactional(readOnly = true)
     public Dashboard build(UserPrincipal principal) {

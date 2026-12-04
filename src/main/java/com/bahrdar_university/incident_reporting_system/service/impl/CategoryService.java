@@ -7,21 +7,17 @@ import com.bahrdar_university.incident_reporting_system.exception.ApiException;
 import com.bahrdar_university.incident_reporting_system.repository.CategoryRepository;
 import com.bahrdar_university.incident_reporting_system.repository.IncidentRepository;
 import com.bahrdar_university.incident_reporting_system.service.interfaces.ICategoryService;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-
+@AllArgsConstructor
 @Service
 public class CategoryService implements ICategoryService {
 
     private final CategoryRepository categories;
     private final IncidentRepository incidents;
-
-    public CategoryService(CategoryRepository categories, IncidentRepository incidents) {
-        this.categories = categories;
-        this.incidents = incidents;
-    }
 
     @Transactional(readOnly = true)
     public List<CategoryDto> list(boolean includeInactive) {

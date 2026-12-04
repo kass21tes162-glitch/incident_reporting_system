@@ -12,20 +12,16 @@ import com.bahrdar_university.incident_reporting_system.exception.ApiException;
 import com.bahrdar_university.incident_reporting_system.repository.NotificationRepository;
 import com.bahrdar_university.incident_reporting_system.repository.UserRepository;
 import com.bahrdar_university.incident_reporting_system.service.interfaces.INotificationService;
+import lombok.AllArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+@AllArgsConstructor
 @Service
 public class NotificationService implements INotificationService {
 
     private final NotificationRepository notifications;
     private final UserRepository users;
-
-    public NotificationService(NotificationRepository notifications, UserRepository users) {
-        this.notifications = notifications;
-        this.users = users;
-    }
 
     /** Creates an in-app notification inside the caller's transaction. */
     public void notifyUser(User user, Incident incident, String message) {
